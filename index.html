@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temmies Homes &amp; Properties | Homes and land in Ibadan</title>
+  <meta name="description" content="Temmies Homes &amp; Properties helps you buy, rent and sell homes and land in Ibadan, Oyo State.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Temmies Homes &amp; Properties, home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Temmies Homes <small>&amp; Properties</small></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span></button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <a href="#search">Search</a>
+        <a href="#featured">Featured</a>
+        <a href="#listings">Listings</a>
+        <a href="#about">About</a>
+        <a href="#why-us">Why us</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Find a home in Ibadan you can picture yourself in.</h1>
+          <p>Temmies Homes &amp; Properties helps families, landlords and investors buy, rent and sell residential property and land across Oyo State.</p>
+          <div class="hero-actions">
+            <a href="#listings" class="btn btn-gold">Browse properties</a>
+            <a href="#contact" class="btn btn-outline">Book a viewing</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 400 460" role="img">
+            <rect x="0" y="0" width="400" height="460" fill="#1d2d52"/>
+            <circle cx="300" cy="90" r="46" fill="#c9a96a" opacity=".85"/>
+            <rect x="60" y="190" width="170" height="210" fill="#efe7da"/>
+            <rect x="200" y="140" width="140" height="260" fill="#f8f4ec"/>
+            <path d="M52 190 L145 120 L238 190Z" fill="#0f1a33"/>
+            <g fill="#14213d"><rect x="84" y="220" width="30" height="42"/><rect x="130" y="220" width="30" height="42"/><rect x="176" y="220" width="30" height="42"/><rect x="226" y="170" width="34" height="48"/><rect x="280" y="170" width="34" height="48"/><rect x="226" y="250" width="34" height="48"/><rect x="280" y="250" width="34" height="48"/></g>
+            <rect x="120" y="320" width="50" height="80" fill="#b8975a"/>
+            <rect x="0" y="400" width="400" height="60" fill="#0f1a33"/>
+          </svg>
+          <p class="hero-note">Illustration. Replace with your own property photography.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-band" id="search" aria-label="Property search">
+      <div class="container">
+        <form id="search-form" class="search-form" novalidate>
+          <label>Location
+            <input type="text" id="filter-location" placeholder="e.g. Bodija, Akobo">
+          </label>
+          <label>Property type
+            <select id="filter-type">
+              <option value="">Any type</option>
+              <option>House</option><option>Apartment</option><option>Duplex</option><option>Land</option>
+            </select>
+          </label>
+          <label>Buy or rent
+            <select id="filter-purpose">
+              <option value="">Buy or rent</option>
+              <option value="sale">For sale</option><option value="rent">To rent</option>
+            </select>
+          </label>
+          <label>Bedrooms
+            <select id="filter-beds">
+              <option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option>
+            </select>
+          </label>
+          <label>Maximum price
+            <select id="filter-price">
+              <option value="0">No limit</option>
+              <option value="3000000">Up to ₦3m</option>
+              <option value="15000000">Up to ₦15m</option>
+              <option value="50000000">Up to ₦50m</option>
+              <option value="100000000">Up to ₦100m</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-navy">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <h2>Featured properties</h2>
+          <p class="demo-note">Demonstration listings. Details, prices and availability are fictional sample data.</p>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-beige" id="listings">
+      <div class="container">
+        <div class="section-head">
+          <h2>All properties</h2>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+        <div class="listing-grid" id="listing-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <p>No properties match those filters.</p>
+          <button type="button" class="btn btn-navy" id="reset-filters">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div>
+          <h2>A local agency for people who plan to stay</h2>
+          <p>Temmies Homes &amp; Properties is an Ibadan real estate company. We handle sales, lettings and land for first-time buyers, families relocating to Oyo State, and Nigerians abroad who want someone dependable on the ground.</p>
+          <p>Every property we list is inspected and its documents checked before we show it to you. If something doesn't add up, we tell you early.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Ibadan, Oyo State</dd></div>
+          <div><dt>We handle</dt><dd>Sales, lettings, land</dd></div>
+          <div><dt>Viewings</dt><dd>Monday to Saturday, by appointment</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-navy" id="why-us">
+      <div class="container why-grid">
+        <h2>Why clients choose us</h2>
+        <ul class="why-list">
+          <li><h3>Documents checked first</h3><p>We review title documents and survey plans before a property is listed, and explain what each one means.</p></li>
+          <li><h3>Honest pricing advice</h3><p>We compare against recent nearby deals, so you know whether an asking price is reasonable.</p></li>
+          <li><h3>Support from viewing to keys</h3><p>One agent stays with you through negotiation, payment and handover.</p></li>
+          <li><h3>Remote buying, handled</h3><p>Video walkthroughs and regular updates for clients who can't be in Ibadan.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <h2>What clients say</h2>
+          <p class="demo-note">Sample testimonials for demonstration. Replace with real client reviews before launch.</p>
+        </div>
+        <div class="quotes">
+          <blockquote class="quote-lead"><p>They told me which plot to skip and why. That one conversation saved me from a costly mistake.</p><footer>Sample client, land buyer</footer></blockquote>
+          <blockquote><p>Viewing, paperwork and handover were all done within three weeks.</p><footer>Sample client, tenant</footer></blockquote>
+          <blockquote><p>I bought from abroad and still felt informed at every step.</p><footer>Sample client, diaspora buyer</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-beige" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <h2>Talk to an agent</h2>
+          <p>Tell us what you're looking for and we'll reply on WhatsApp with options that fit.</p>
+          <ul class="contact-details">
+            <li><strong>Office</strong> Ibadan, Oyo State (Jericho idi-shin)</li>
+            <li><strong>Phone</strong> 08020763080</li>
+            <li><strong>Email</strong> Temitayooyebamiji2@gmail.com</li>
+          </ul>
+        </div>
+        <form id="contact-form" class="contact-form" novalidate>
+          <label>Full name
+            <input type="text" id="contact-name" autocomplete="name">
+            <span class="error" data-error-for="contact-name"></span>
+          </label>
+          <label>Phone number
+            <input type="tel" id="contact-phone" autocomplete="tel" placeholder="08020763080">
+            <span class="error" data-error-for="contact-phone"></span>
+          </label>
+          <label>Email (optional)
+            <input type="email" id="contact-email" autocomplete="email">
+            <span class="error" data-error-for="contact-email"></span>
+          </label>
+          <label>Message
+            <textarea id="contact-message" rows="4"></textarea>
+            <span class="error" data-error-for="contact-message"></span>
+          </label>
+          <button type="submit" class="btn btn-navy">Send on WhatsApp</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Temmies Homes &amp; Properties</p>
+      <nav aria-label="Footer"><a href="#listings">Listings</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <p class="footer-small">© <span id="year"></span> Temmies Homes &amp; Properties. Sample listings are for demonstration only.</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" id="whatsapp-float" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.800 1.200 1.200-3.700-.3-.4A10.700 10.700 0 1 1 16 26.700Zm5.900-8c-.3-.2-1.900-1-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.700 8.700 0 0 1-4.300-3.800c-.3-.600.300-.500.900-1.700.100-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.700 3.700 0 0 0-1.100 2.700c0 1.600 1.200 3.200 1.300 3.400s2.300 3.500 5.600 4.900c2 .8 2.800.9 3.800.7.600-.1 1.900-.8 2.200-1.600s.3-1.400.2-1.600-.3-.2-.6-.4Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <dialog id="property-dialog" class="property-dialog" aria-labelledby="dialog-title">
+    <button type="button" class="dialog-close" id="dialog-close" aria-label="Close">×</button>
+    <div id="dialog-body"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
